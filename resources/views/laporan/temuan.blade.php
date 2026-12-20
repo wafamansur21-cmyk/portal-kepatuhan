@@ -39,7 +39,7 @@
                 <td>
                     <strong>{{ $b->judul }}</strong>
                     @if ($b->deskripsi)
-                        <div class="desk">{!! nl2br(e($b->deskripsi)) !!}</div>
+                        <div class="desk">{!! nl2br($b->deskripsi) !!}</div>
                     @endif
                 </td>
                 <td>{{ $b->aset ?? '-' }}</td>
