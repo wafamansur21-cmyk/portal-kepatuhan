@@ -1,0 +1,33 @@
+rules:
+  - id: laravel-sql-mentah-interpolasi
+    languages: [php]
+    severity: ERROR
+    message: >
+      Query SQL mentah menggabung variabel langsung ke string (interpolation atau konkatenasi).
+      Input pengguna bisa mengubah makna query, ini celah SQL injection.
+      Pakai parameter binding (tanda ?), query builder, atau Eloquent.
+    patterns:
+      - pattern-either:
+          - pattern: DB::select($Q, ...)
+          - pattern: DB::statement($Q, ...)
+          - pattern: DB::insert($Q, ...)
+          - pattern: DB::update($Q, ...)
+          - pattern: DB::delete($Q, ...)
+      - metavariable-pattern:
+          metavariable: $Q
+          patterns:
+            - pattern-regex: '\{\$|\.\s*\$\w|\$\w[^"]*\s*\.'
+
+  - id: blade-output-mentah-tanpa-escape
+    languages: [generic]
+    severity: ERROR
+    paths:
+      include:
+        - '*.blade.php'
+    message: >
+      Output Blade dengan {!! !!} tidak meng-escape HTML. Kalau isinya berasal dari input pengguna,
+      ini celah Stored XSS. Escape dulu dengan e(), misalnya {!! nl2br(e($x)) !!}, atau pakai {{ }}.
+    patterns:
+      - pattern-either:
+          - pattern-regex: '\{!!\s*\$'
+          - pattern-regex: '\{!!\s*nl2br\(\s*\$'
