@@ -25,7 +25,7 @@ class LaporanController extends Controller
             LEFT JOIN users u ON u.id = t.penanggung_jawab_id
             WHERE t.judul LIKE '%{$cari}%'
             ORDER BY t.tenggat
-        ";
+        ");
 
         $baris = collect($baris)->map(function ($b) {
             $b->tingkat = TingkatRisiko::from($b->tingkat);
