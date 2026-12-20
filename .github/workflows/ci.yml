@@ -1,4 +1,4 @@
-name: CI Keamanan
+name: CI Keamanan 
 
 on:
   push:
