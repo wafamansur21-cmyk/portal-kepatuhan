@@ -1,0 +1,35 @@
+name: CI Keamanan
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  uji:
+    name: Uji aplikasi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Siapkan PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, zip, pdo_sqlite
+      - name: Pasang dependency
+        run: composer install --no-interaction --prefer-dist
+      - name: Siapkan file .env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+      - name: Jalankan tes
+        run: php artisan test
+
+  pindai:
+    name: Pindai kode (Semgrep SAST)
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep
+        run: semgrep scan --config .semgrep.yml --error
