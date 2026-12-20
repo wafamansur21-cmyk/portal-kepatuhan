@@ -31,7 +31,7 @@ return [
     'wa_gateway' => [
         'aktif' => env('WA_GATEWAY_AKTIF', false),
         'url' => env('WA_GATEWAY_URL', 'https://wa-gateway.ptdevsecops.test/api/send'),
-        'token' => env('WA_GATEWAY_TOKEN),
+        'token' => env('WA_GATEWAY_TOKEN'),
         'nomor_tim_keamanan' => env('WA_NOMOR_TIM_KEAMANAN', '6281200000000'),
     ],
 
